@@ -16,11 +16,6 @@
       "helpWanted": 0,
       "total": 2
     },
-    "lista-maravilhosa": {
-      "goodFirstIssue": 0,
-      "helpWanted": 0,
-      "total": 0
-    },
     "he4rt-4noobs": {
       "goodFirstIssue": 0,
       "helpWanted": 0,
@@ -56,11 +51,6 @@
       "helpWanted": 3,
       "total": 12
     },
-    "universidade-livre-cc": {
-      "goodFirstIssue": 0,
-      "helpWanted": 0,
-      "total": 0
-    },
     "lgpd-skills": {
       "goodFirstIssue": 3,
       "helpWanted": 2,
@@ -70,6 +60,26 @@
       "goodFirstIssue": 0,
       "helpWanted": 2,
       "total": 2
+    },
+    "querido-diario": {
+      "goodFirstIssue": 25,
+      "helpWanted": 0,
+      "total": 25
+    },
+    "brasil-io": {
+      "goodFirstIssue": 0,
+      "helpWanted": 21,
+      "total": 21
+    },
+    "ciclomapa": {
+      "goodFirstIssue": 4,
+      "helpWanted": 5,
+      "total": 9
+    },
+    "fiscal-digital": {
+      "goodFirstIssue": 4,
+      "helpWanted": 23,
+      "total": 23
     }
   }
 }
