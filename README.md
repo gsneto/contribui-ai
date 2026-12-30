@@ -1,5 +1,19 @@
 # Contribui Aí
 
+![Contribui Aí — ache sua primeira good first issue](docs/preview.svg)
+
+**Site no ar:** https://gsneto.github.io/contribui-ai/
+
+**Quer fazer sua primeira contribuição aqui? Comece por uma destas:**
+
+1. [#4 Adicionar aria-label descritivo nos links de issues](https://github.com/gsneto/contribui-ai/issues/4)
+2. [#11 Traduzir o README para inglês](https://github.com/gsneto/contribui-ai/issues/11)
+3. [#13 Adicionar testes para ordenação por nome](https://github.com/gsneto/contribui-ai/issues/13)
+4. [#19 Adicionar favicon simples](https://github.com/gsneto/contribui-ai/issues/19)
+5. [#6 Adicionar projeto brasileiro de acessibilidade à lista](https://github.com/gsneto/contribui-ai/issues/6)
+
+Comenta na issue antes de começar, pra ninguém duplicar o trabalho. PR pequeno e bem explicado é muito bem-vindo.
+
 Site estático em PT-BR para ajudar iniciantes a encontrar projetos open source
 brasileiros e issues boas para a primeira contribuição.
 
