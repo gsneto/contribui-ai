@@ -1,0 +1,23 @@
+name: Sugerir melhoria
+description: Ideia de funcionalidade, projeto novo ou melhoria de conteúdo
+title: "[melhoria] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a ideia?
+      description: Explique o que você quer melhorar ou adicionar.
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Por que isso ajuda quem está começando?
+    validations:
+      required: true
+  - type: textarea
+    id: detalhes
+    attributes:
+      label: Detalhes ou links
+      description: Se for projeto novo para a lista, inclua o link do repositório e por que ele é bom para iniciantes.

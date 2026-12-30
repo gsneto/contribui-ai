@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Contribui Aí: encontre projetos open source brasileiros e issues boas para sua primeira contribuição."
+    />
+    <title>Contribui Aí — sua primeira contribuição open source</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="hero">
+      <div class="container">
+        <p class="eyebrow">Open source brasileiro</p>
+        <h1>Contribui Aí</h1>
+        <p class="lead">
+          Encontre projetos brasileiros e issues boas para começar a contribuir,
+          sem precisar já ser expert. Escolha um projeto, leia a issue, comente
+          que quer ajudar e faça uma contribuição real.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projetos">Ver projetos</a>
+          <a class="button button-ghost" href="#como-comecar">Como começar</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo" class="container">
+      <section aria-labelledby="filtros-titulo" class="panel">
+        <h2 id="filtros-titulo">Buscar projeto</h2>
+        <form id="filters" class="filters" role="search">
+          <div class="field field-search">
+            <label for="query">Buscar por nome, linguagem ou assunto</label>
+            <input
+              id="query"
+              name="query"
+              type="search"
+              placeholder="Ex.: Python, documentação, dados, API"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field">
+            <label for="language">Linguagem</label>
+            <select id="language" name="language">
+              <option value="todos">Todas</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="level">Nível</label>
+            <select id="level" name="level">
+              <option value="todos">Todos</option>
+              <option value="iniciante">Iniciante</option>
+              <option value="intermediário">Intermediário</option>
+              <option value="avançado">Avançado</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="area">Área</label>
+            <select id="area" name="area">
+              <option value="todos">Todas</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sort">Ordenar</label>
+            <select id="sort" name="sort">
+              <option value="recomendado">Recomendado para começar</option>
+              <option value="nome">Nome (A–Z)</option>
+              <option value="nivel">Nível (mais fácil primeiro)</option>
+            </select>
+          </div>
+
+          <button class="button button-secondary" type="button" id="clear">
+            Limpar filtros
+          </button>
+        </form>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </section>
+
+      <section id="projetos" aria-labelledby="projetos-titulo">
+        <h2 id="projetos-titulo">Projetos para contribuir</h2>
+        <div id="project-list" class="grid"></div>
+        <div id="empty-state" class="empty" hidden>
+          <h3>Nenhum projeto encontrado</h3>
+          <p>
+            Tente remover um filtro ou buscar por outro termo, como
+            “documentação”, “Python” ou “dados”.
+          </p>
+          <button class="button button-primary" type="button" id="empty-clear">
+            Limpar filtros
+          </button>
+        </div>
+      </section>
+
+      <section id="como-comecar" aria-labelledby="comecar-titulo" class="panel">
+        <h2 id="comecar-titulo">Como começar sem travar</h2>
+        <ol class="steps">
+          <li><strong>Escolha uma issue pequena.</strong> Prefira “good first issue” e leia a descrição inteira.</li>
+          <li><strong>Comente antes de codar.</strong> Avise que quer tentar e pergunte se o caminho faz sentido.</li>
+          <li><strong>Faça fork e uma branch.</strong> Mude só o necessário para resolver aquela issue.</li>
+          <li><strong>Teste e explique.</strong> No PR, diga o que mudou, como testou e qual issue resolve.</li>
+          <li><strong>Receba revisão sem levar para o pessoal.</strong> Ajuste, aprenda e agradeça quem revisou.</li>
+        </ol>
+        <p class="notice">
+          Contribuição boa é contribuição útil: código, teste, documentação,
+          tradução, dado corrigido com fonte ou revisão cuidadosa. Nada de PR
+          vazio só para aparecer no gráfico.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          Contribui Aí é um projeto open source feito para ajudar iniciantes
+          brasileiros a dar o primeiro passo. Os links de issues apontam para a
+          busca pública do GitHub; a disponibilidade de issues muda com o tempo.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

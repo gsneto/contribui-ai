@@ -1,0 +1,34 @@
+name: Relatar bug
+description: Algo não funcionou como esperado no site
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema de forma simples.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir?
+      description: Liste os passos, filtros usados e texto buscado, se houver.
+      placeholder: |
+        1. Abri o site
+        2. Busquei por ...
+        3. Vi ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava?
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Navegador e aparelho
+      placeholder: "Ex.: Chrome no Android, Safari no iPhone, Firefox no Linux"

@@ -1,0 +1,1 @@
+{"description":"Site estático em PT-BR para ajudar iniciantes a encontrar good first issues em projetos open source brasileiros.","license":"MIT","name":"contribui-ai","private":true,"scripts":{"start":"python3 -m http.server 8000","test":"node --test tests/*.test.js"},"type":"module","version":"0.1.0"}
