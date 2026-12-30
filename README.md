@@ -28,6 +28,9 @@ issues do GitHub e escolhe uma tarefa pequena para tentar.
 - Filtros por linguagem, nível e área
 - Ordenação recomendada para quem está começando
 - Links diretos para issues abertas com `good first issue` e `help wanted`
+- Contagem real de issues abertas por projeto, atualizada todo dia por uma
+  GitHub Action (projeto sem issue aberta agora vai para o fim da lista
+  recomendada, para ninguém cair em busca vazia)
 - Layout responsivo, pensado para celular
 - Sem backend, sem banco de dados e sem chave de API
 
@@ -68,17 +71,45 @@ npm test
 ├── index.html
 ├── styles.css
 ├── package.json
+├── scripts/
+│   └── update-issue-counts.mjs  # conta issues abertas via API do GitHub
 ├── src/
-│   ├── app.js        # monta a interface no navegador
-│   ├── filter.js     # busca, filtros e ordenação (lógica testável)
-│   └── projects.js   # lista curada de projetos
+│   ├── app.js          # monta a interface no navegador
+│   ├── filter.js       # busca, filtros e ordenação (lógica testável)
+│   ├── issue-counts.json  # contagem gerada pela GitHub Action diária
+│   └── projects.js     # lista curada de projetos
 ├── tests/
 │   └── filter.test.js
 └── docs/
     └── issues-iniciais.md
 ```
 
+## Critério de curadoria
+
+Entra na lista projeto que:
+
+- é público no GitHub e aceita contribuições de fora;
+- tem atividade recente e issues reais abertas, de preferência com
+  `good first issue` ou `help wanted`;
+- tem descrição verificável, sem promessa que o projeto não cumpre.
+
+Fica de fora projeto arquivado, sem issues reais para pegar, que só aceita
+correção de typo, ou cuja descrição não dá para conferir. A ideia é o
+iniciante clicar e encontrar tarefa de verdade, não inflar a lista.
+
+## Comunidade
+
+Dúvida, apresentação ou travou no primeiro PR? Passa nas
+[Discussions do projeto](https://github.com/gsneto/contribui-ai/discussions).
+É o canal oficial da comunidade.
+
 ## Como adicionar um projeto
+
+Nunca fez um PR? Dá para adicionar um projeto editando direto pelo
+navegador, sem instalar nada: siga o guia
+[Seu primeiro PR pelo navegador](docs/primeiro-pr-pelo-navegador.md).
+Prefere só indicar? Abra uma issue com o template "Sugerir projeto
+brasileiro".
 
 Edite `src/projects.js` e adicione um item com:
 

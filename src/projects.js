@@ -19,7 +19,7 @@ export const projects = [
   {
     id: "brutils-python",
     name: "Brazilian Utils — brutils (Python)",
-    repo: "brazilian-utils/brutils-python",
+    repo: "brazilian-utils/python",
     description:
       "Biblioteca para validar, gerar e formatar dados brasileiros como CPF, CNPJ, CEP, telefone e outros documentos.",
     languages: ["Python"],

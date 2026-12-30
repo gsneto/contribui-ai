@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { projects } from "../src/projects.js";
 import {
   filterProjects,
+  formatIssueCountBadge,
   githubIssueSearchUrl,
   normalizeText,
   sortProjects,
@@ -77,4 +78,41 @@ test("todos os projetos têm campos mínimos", () => {
     assert.ok(project.languages.length > 0);
     assert.ok(project.areas.length > 0);
   }
+});
+
+test("badge de contagem é honesto", () => {
+  assert.equal(
+    formatIssueCountBadge({ goodFirstIssue: 3, helpWanted: 1, total: 4 }),
+    "3 good first issues abertas · 1 help wanted aberta",
+  );
+  assert.equal(
+    formatIssueCountBadge({ goodFirstIssue: 1, helpWanted: 0, total: 1 }),
+    "1 good first issue aberta",
+  );
+  assert.equal(
+    formatIssueCountBadge({ goodFirstIssue: 0, helpWanted: 0, total: 0 }),
+    "Nenhuma issue aberta agora",
+  );
+  assert.equal(formatIssueCountBadge(null), null);
+  assert.equal(
+    formatIssueCountBadge({ goodFirstIssue: null, helpWanted: null, total: null }),
+    null,
+  );
+});
+
+test("recomendado joga projeto sem issue aberta para o fim", () => {
+  const sample = [
+    { id: "zerado", name: "Zerado", level: "iniciante" },
+    { id: "com-issue", name: "Com Issue", level: "avançado" },
+    { id: "sem-dado", name: "Sem Dado", level: "iniciante" },
+  ];
+  const counts = {
+    zerado: { goodFirstIssue: 0, helpWanted: 0, total: 0 },
+    "com-issue": { goodFirstIssue: 2, helpWanted: 0, total: 2 },
+  };
+  const sorted = sortProjects(sample, "recomendado", counts);
+  assert.deepEqual(
+    sorted.map((project) => project.id),
+    ["com-issue", "sem-dado", "zerado"],
+  );
 });

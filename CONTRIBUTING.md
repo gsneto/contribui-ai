@@ -9,6 +9,14 @@ contribuição precisa ser real e útil para quem usa o site.
 2. Comente na issue dizendo que quer tentar e qual caminho pretende seguir.
 3. Se a mudança for grande, espere retorno antes de investir muitas horas.
 
+## Primeira contribuição pelo navegador
+
+Se você nunca fez um PR, comece pelo guia
+[Seu primeiro PR pelo navegador](docs/primeiro-pr-pelo-navegador.md):
+dá para adicionar um projeto à lista editando pelo GitHub, sem instalar
+nada. Dúvidas são bem-vindas nas
+[Discussions](https://github.com/gsneto/contribui-ai/discussions).
+
 ## Rodando localmente
 
 ```bash
@@ -60,7 +68,9 @@ Edite `src/projects.js`. Confira:
 - o nível indicado combina com a dificuldade real
 - as labels de issue fazem sentido para aquele repositório
 
-Se não tiver certeza, abra uma issue propondo o projeto antes do PR.
+Se não tiver certeza, abra uma issue com o template "Sugerir projeto
+brasileiro" antes do PR. Os testes (`npm test`) validam o formato dos
+dados e rodam automaticamente em todo PR.
 
 ## Revisão
 

@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-30T13:29:05.808803Z",
+  "counts": {
+    "cumbuca-comunidade": {
+      "goodFirstIssue": 0,
+      "helpWanted": 0,
+      "total": 0
+    },
+    "brutils-python": {
+      "goodFirstIssue": 0,
+      "helpWanted": 0,
+      "total": 0
+    },
+    "scanapi": {
+      "goodFirstIssue": 2,
+      "helpWanted": 0,
+      "total": 2
+    },
+    "lista-maravilhosa": {
+      "goodFirstIssue": 0,
+      "helpWanted": 0,
+      "total": 0
+    },
+    "he4rt-4noobs": {
+      "goodFirstIssue": 0,
+      "helpWanted": 0,
+      "total": 0
+    },
+    "brasilapi": {
+      "goodFirstIssue": 1,
+      "helpWanted": 2,
+      "total": 3
+    },
+    "opensource-br": {
+      "goodFirstIssue": 0,
+      "helpWanted": 0,
+      "total": 0
+    },
+    "bancos-brasileiros": {
+      "goodFirstIssue": 4,
+      "helpWanted": 4,
+      "total": 4
+    },
+    "municipios-brasileiros": {
+      "goodFirstIssue": 0,
+      "helpWanted": 1,
+      "total": 1
+    },
+    "awesome-made-by-brazilians": {
+      "goodFirstIssue": 0,
+      "helpWanted": 0,
+      "total": 0
+    },
+    "i-educar": {
+      "goodFirstIssue": 10,
+      "helpWanted": 3,
+      "total": 12
+    },
+    "universidade-livre-cc": {
+      "goodFirstIssue": 0,
+      "helpWanted": 0,
+      "total": 0
+    }
+  }
+}

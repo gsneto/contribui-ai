@@ -59,7 +59,35 @@ export function filterProjects(projects, filters = {}) {
   });
 }
 
-export function sortProjects(projects, sortBy = "recomendado") {
+export function formatIssueCountBadge(count) {
+  if (!count || count.total === null || count.total === undefined) return null;
+  if (count.total === 0) return "Nenhuma issue aberta agora";
+  const parts = [];
+  if (count.goodFirstIssue > 0) {
+    parts.push(
+      count.goodFirstIssue === 1
+        ? "1 good first issue aberta"
+        : `${count.goodFirstIssue} good first issues abertas`,
+    );
+  }
+  if (count.helpWanted > 0) {
+    parts.push(
+      count.helpWanted === 1
+        ? "1 help wanted aberta"
+        : `${count.helpWanted} help wanted abertas`,
+    );
+  }
+  return parts.length > 0
+    ? parts.join(" · ")
+    : `${count.total} ${count.total === 1 ? "issue aberta" : "issues abertas"}`;
+}
+
+function countGroup(count) {
+  if (!count || count.total === null || count.total === undefined) return 1;
+  return count.total > 0 ? 0 : 2;
+}
+
+export function sortProjects(projects, sortBy = "recomendado", counts = {}) {
   const copy = [...projects];
 
   if (sortBy === "nome") {
@@ -75,12 +103,18 @@ export function sortProjects(projects, sortBy = "recomendado") {
     });
   }
 
-  // "recomendado": iniciante primeiro, depois nome. Sem métrica inventada.
+  // "recomendado": quem tem issue aberta agora vem antes; projeto com
+  // contagem zero vai para o fim para ninguém cair em busca vazia.
+  // Sem contagem conhecida fica no meio. Depois: nível, mais issues, nome.
   return copy.sort((a, b) => {
+    const byGroup = countGroup(counts[a.id]) - countGroup(counts[b.id]);
+    if (byGroup) return byGroup;
     const byLevel =
       (LEVEL_ORDER[normalizeText(a.level)] ?? 99) -
       (LEVEL_ORDER[normalizeText(b.level)] ?? 99);
-    return byLevel || a.name.localeCompare(b.name, "pt-BR");
+    if (byLevel) return byLevel;
+    const byTotal = (counts[b.id]?.total ?? 0) - (counts[a.id]?.total ?? 0);
+    return byTotal || a.name.localeCompare(b.name, "pt-BR");
   });
 }
 

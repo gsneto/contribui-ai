@@ -1,6 +1,7 @@
 import { projects } from "./projects.js";
 import {
   filterProjects,
+  formatIssueCountBadge,
   githubIssueSearchUrl,
   githubRepoUrl,
   sortProjects,
@@ -15,6 +16,9 @@ const languageEl = document.querySelector("#language");
 const levelEl = document.querySelector("#level");
 const areaEl = document.querySelector("#area");
 const sortEl = document.querySelector("#sort");
+const countsUpdatedEl = document.querySelector("#counts-updated");
+
+let issueCounts = {};
 
 function fillSelect(select, values) {
   for (const value of values) {
@@ -64,6 +68,15 @@ function projectCard(project) {
   project.languages.forEach((language) => tags.append(tag(language)));
   project.areas.forEach((area) => tags.append(tag(area)));
 
+  const badgeText = formatIssueCountBadge(issueCounts[project.id]);
+  let badge = null;
+  if (badgeText) {
+    badge = document.createElement("p");
+    const total = issueCounts[project.id]?.total;
+    badge.className = total > 0 ? "issue-count issue-count-open" : "issue-count issue-count-empty";
+    badge.textContent = badgeText;
+  }
+
   const types = document.createElement("p");
   types.className = "note";
   types.textContent = `Tipos de contribuição: ${project.contributionTypes.join(", ")}.`;
@@ -88,7 +101,16 @@ function projectCard(project) {
     linkButton("Ver repositório", githubRepoUrl(project.repo), "button-outline"),
   );
 
-  article.append(title, repo, description, tags, types, note, actions);
+  article.append(
+    title,
+    repo,
+    description,
+    tags,
+    ...(badge ? [badge] : []),
+    types,
+    note,
+    actions,
+  );
   return article;
 }
 
@@ -103,7 +125,7 @@ function currentFilters() {
 
 function render() {
   const filtered = filterProjects(projects, currentFilters());
-  const sorted = sortProjects(filtered, sortEl.value);
+  const sorted = sortProjects(filtered, sortEl.value, issueCounts);
 
   listEl.replaceChildren(...sorted.map(projectCard));
   emptyEl.hidden = sorted.length !== 0;
@@ -137,3 +159,26 @@ document.querySelector("#clear").addEventListener("click", clearFilters);
 document.querySelector("#empty-clear").addEventListener("click", clearFilters);
 
 render();
+
+async function loadIssueCounts() {
+  try {
+    const response = await fetch(new URL("./issue-counts.json", import.meta.url));
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!data || typeof data.counts !== "object" || data.counts === null) return;
+    issueCounts = data.counts;
+    if (countsUpdatedEl && data.generatedAt) {
+      const date = new Date(data.generatedAt);
+      if (!Number.isNaN(date.getTime())) {
+        countsUpdatedEl.textContent =
+          `Contagem de issues atualizada em ${date.toLocaleDateString("pt-BR")}. ` +
+          "Projeto sem issue aberta agora aparece no fim da lista recomendada.";
+      }
+    }
+    render();
+  } catch {
+    // Sem contagem o site continua funcionando, só sem os selos.
+  }
+}
+
+loadIssueCounts();

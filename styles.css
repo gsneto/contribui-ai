@@ -334,3 +334,25 @@ button:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+.issue-count {
+  margin: 0;
+  align-self: flex-start;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.issue-count-open {
+  background: #dcf2e3;
+  color: #0d4f30;
+  border-color: #a9d8ba;
+}
+
+.issue-count-empty {
+  background: #eef0f5;
+  color: var(--muted);
+  border-color: var(--border);
+}

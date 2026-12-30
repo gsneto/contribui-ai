@@ -1,0 +1,57 @@
+name: Sugerir projeto brasileiro
+description: Indique um projeto open source brasileiro bom para quem está começando
+title: "[projeto] "
+labels: ["enhancement", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por sugerir! Se preferir, você mesmo pode adicionar o projeto
+        seguindo o guia [primeiro PR pelo navegador](https://github.com/gsneto/contribui-ai/blob/main/docs/primeiro-pr-pelo-navegador.md),
+        sem instalar nada. Se não quiser, preencha aqui que a gente avalia.
+  - type: input
+    id: nome
+    attributes:
+      label: Nome do projeto
+      placeholder: "Ex.: Nome do projeto"
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Link do repositório
+      placeholder: "https://github.com/dono/repositorio"
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: Por que ele é bom para iniciantes?
+      description: Tem issues pequenas abertas? Guia de contribuição? Comunidade acolhedora? Conte o que você viu.
+    validations:
+      required: true
+  - type: input
+    id: linguagens
+    attributes:
+      label: Linguagens principais
+      placeholder: "Ex.: Python, JavaScript, Markdown"
+    validations:
+      required: true
+  - type: dropdown
+    id: nivel
+    attributes:
+      label: Nível para começar
+      options:
+        - iniciante
+        - intermediário
+        - avançado
+    validations:
+      required: true
+  - type: input
+    id: labels
+    attributes:
+      label: Labels de issue que o projeto usa
+      description: Confira nas issues abertas do repositório.
+      placeholder: "Ex.: good first issue, help wanted"
+    validations:
+      required: true
