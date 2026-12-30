@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T13:34:01.827Z",
+  "generatedAt": "2026-12-30T13:29:05.808803Z",
   "counts": {
     "cumbuca-comunidade": {
       "goodFirstIssue": 0,
@@ -60,6 +60,16 @@
       "goodFirstIssue": 0,
       "helpWanted": 0,
       "total": 0
+    },
+    "lgpd-skills": {
+      "goodFirstIssue": 3,
+      "helpWanted": 2,
+      "total": 5
+    },
+    "agenda-tech-brasil": {
+      "goodFirstIssue": 0,
+      "helpWanted": 2,
+      "total": 2
     }
   }
 }

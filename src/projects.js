@@ -159,4 +159,30 @@ export const projects = [
     labels: ["good first issue", "help wanted"],
     note: "Contribuições de conteúdo devem apontar para material de qualidade.",
   },
+  {
+    id: "lgpd-skills",
+    name: "LGPD Skills",
+    repo: "goul4rt/lgpd-skills",
+    description:
+      "Toolkit de Agent Skills para conformidade com a LGPD e normas da ANPD em agentes de IA, com auditoria de privacidade e controles de engenharia.",
+    languages: ["Markdown", "TypeScript"],
+    level: "intermediário",
+    areas: ["privacidade", "lgpd", "ia", "ferramentas"],
+    contributionTypes: ["documentação", "código", "testes", "tradução"],
+    labels: ["good first issue", "help wanted"],
+    note: "Tema jurídico exige precisão: confira as citações normativas na fonte oficial antes de propor mudança.",
+  },
+  {
+    id: "agenda-tech-brasil",
+    name: "Agenda Tech Brasil",
+    repo: "agenda-tech-brasil/agenda-tech-brasil",
+    description:
+      "Lista de eventos de tecnologia que acontecem no Brasil, reunindo datas e informações em um só lugar.",
+    languages: ["Markdown", "Python"],
+    level: "iniciante",
+    areas: ["eventos", "comunidade", "listas"],
+    contributionTypes: ["curadoria", "documentação", "revisão de links"],
+    labels: ["help wanted"],
+    note: "Adicionar evento exige data, cidade e link oficial conferidos.",
+  },
 ];
